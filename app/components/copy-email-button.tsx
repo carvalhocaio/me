@@ -20,26 +20,38 @@ export function CopyEmailButton() {
   return (
     <div
       data-reveal
-      className="flex flex-col items-stretch gap-3 border-t border-b border-dashed border-(--border) px-1.5 py-4.5 font-mono sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+      className="flex h-full flex-col justify-between gap-5 border border-(--border) bg-(--surface) p-5 font-mono"
     >
-      <span className="flex min-w-0 items-center gap-3.5">
-        <span className="text-(--accent)">@</span>
-        <span className="select-all text-base text-(--text)">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-[11px] tracking-wider text-(--dim) uppercase">
+          contato direto
+        </span>
+        <span className="select-all break-all text-sm font-medium text-(--text)">
           {EMAIL}
         </span>
-      </span>
-      <button
-        type="button"
-        onClick={handleCopy}
-        aria-live="polite"
-        className={
-          copied
-            ? "w-full shrink-0 border border-(--accent) px-3.5 py-1.5 text-xs text-(--accent) transition-colors sm:w-auto"
-            : "w-full shrink-0 border border-(--border) px-3.5 py-1.5 text-xs text-(--text) transition-colors hover:border-(--accent) hover:text-(--accent) active:border-(--accent) active:text-(--accent) sm:w-auto"
-        }
-      >
-        {copied ? "[ copiado ✓ ]" : "[ copiar ]"}
-      </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-live="polite"
+          className={
+            copied
+              ? "border border-(--accent) bg-(--accent-soft) px-4 py-2 text-xs text-(--accent) transition-colors"
+              : "border border-(--border) bg-(--bg) px-4 py-2 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:text-(--accent)"
+          }
+        >
+          {copied ? "[ copiado ✓ ]" : "[ copiar_email ]"}
+        </button>
+
+        <a
+          href={`mailto:${EMAIL}`}
+          className="border border-(--border) px-4 py-2 text-xs text-(--dim) transition-colors hover:border-(--accent-border) hover:text-(--text)"
+        >
+          [ abrir_cliente ]
+        </a>
+      </div>
     </div>
   );
 }

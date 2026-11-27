@@ -5,63 +5,84 @@ import { Container } from "./container";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV_LINKS = [
-  { href: "#now", label: "agora" },
-  { href: "#projects", label: "projetos" },
-  { href: "#posts", label: "posts" },
-  { href: "#connect", label: "contato" },
-];
+  { index: "01", href: "#now", label: "agora" },
+  { index: "02", href: "#projects", label: "projetos" },
+  { index: "03", href: "#posts", label: "posts" },
+  { index: "04", href: "#connect", label: "contato" },
+] as const;
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-(--border) bg-(--header-bg) px-[clamp(18px,5vw,56px)] py-4 font-mono backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-(--border) bg-(--header-bg) px-[clamp(20px,5vw,64px)] py-3.5 font-mono backdrop-blur-md">
       <Container>
-        <div className="flex items-center justify-between gap-5">
+        <div className="flex items-center justify-between gap-4">
           <a
             href="#top"
-            className="text-[13px] tracking-[0.02em] text-(--text) transition-colors active:text-(--accent)"
+            className="group inline-flex items-center gap-2 text-xs tracking-tight text-(--text) transition-colors hover:text-(--accent)"
           >
-            <span className="text-(--accent)">@carvalhocaio</span>:~$
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-(--accent) transition-transform group-hover:scale-125"
+              aria-hidden="true"
+            />
+            <span>@carvalhocaio</span>
           </a>
+
           <nav
             aria-label="Navegação entre seções"
-            className="flex items-center gap-[clamp(10px,2.4vw,22px)]"
+            className="flex items-center gap-5"
           >
-            <div className="hidden items-center gap-[clamp(10px,2.4vw,22px)] md:flex">
+            <div className="hidden items-center gap-6 md:flex">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-xs text-(--dim) transition-colors hover:text-(--accent) active:text-(--accent)"
+                  className="group inline-flex items-baseline gap-1.5 text-xs text-(--dim) transition-colors hover:text-(--text)"
                 >
-                  [{link.label}]
+                  <span className="tabular text-[10px] text-(--accent) opacity-75 transition-opacity group-hover:opacity-100">
+                    {link.index}
+                  </span>
+                  <span>{link.label}</span>
                 </a>
               ))}
             </div>
+
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
-              aria-label={menuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-              className="text-xs text-(--dim) transition-colors hover:text-(--accent) active:text-(--accent) md:hidden"
+              aria-label={
+                menuOpen
+                  ? "Fechar menu de navegação"
+                  : "Abrir menu de navegação"
+              }
+              className="border border-(--border) bg-(--surface) px-2.5 py-1.5 text-xs text-(--dim) transition-colors hover:border-(--accent-border) hover:text-(--text) md:hidden"
             >
-              [{menuOpen ? "fechar" : "menu"}]
+              {menuOpen ? "fechar" : "menu"}
             </button>
+
             <ThemeToggle />
           </nav>
         </div>
+
         {menuOpen && (
-          <div id="mobile-nav" className="md:hidden">
+          <div
+            id="mobile-nav"
+            className="mt-3 border-t border-(--border) pt-2 md:hidden"
+          >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="block border-t border-dashed border-(--border) px-1.5 py-3.5 text-sm text-(--dim) transition-colors hover:text-(--accent) active:text-(--accent)"
+                className="flex items-center justify-between border-b border-(--border) py-3 text-xs text-(--dim) transition-colors last:border-b-0 hover:text-(--text)"
               >
-                [{link.label}]
+                <span>{link.label}</span>
+                <span className="tabular text-[10px] text-(--accent)">
+                  {link.index}
+                </span>
               </a>
             ))}
           </div>

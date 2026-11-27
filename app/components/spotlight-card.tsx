@@ -10,7 +10,7 @@ type SpotlightCardProps = {
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(252, 227, 0, 0.15)",
+  spotlightColor,
   ...props
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,7 +21,9 @@ export function SpotlightCard({
     const rect = el.getBoundingClientRect();
     el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
     el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-    el.style.setProperty("--spotlight-color", spotlightColor);
+    if (spotlightColor) {
+      el.style.setProperty("--spotlight-color", spotlightColor);
+    }
   };
 
   return (

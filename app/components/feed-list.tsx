@@ -1,15 +1,14 @@
 type FeedItem = {
   key: string | number;
   href: string;
-  primary: string;
-  secondary: string;
+  title: string;
+  date: string;
+  readingTime?: string;
+  tags?: string[];
 };
 
 type FeedListProps = {
   items: FeedItem[];
-  actionLabel: string;
-  primaryClassName: string;
-  secondaryClassName: string;
   emptyMessage: string;
   emptyLinkHref: string;
   emptyLinkLabel: string;
@@ -17,9 +16,6 @@ type FeedListProps = {
 
 export function FeedList({
   items,
-  actionLabel,
-  primaryClassName,
-  secondaryClassName,
   emptyMessage,
   emptyLinkHref,
   emptyLinkLabel,
@@ -32,7 +28,7 @@ export function FeedList({
           href={emptyLinkHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-(--accent) underline"
+          className="text-(--accent) underline underline-offset-4"
         >
           {emptyLinkLabel}
         </a>
@@ -42,7 +38,7 @@ export function FeedList({
   }
 
   return (
-    <div>
+    <div className="border-t border-(--border)">
       {items.map((item, index) => (
         <a
           key={item.key}
@@ -50,19 +46,26 @@ export function FeedList({
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-baseline justify-between gap-4.5 border-t border-dashed border-(--border) px-1.5 py-5.5 text-(--text) transition-colors hover:bg-(--panel) active:bg-(--panel)"
+          className="group grid grid-cols-1 items-baseline gap-3 border-b border-(--border) px-3 py-5 transition-colors hover:bg-(--surface) md:grid-cols-12 md:gap-4"
         >
-          <span className="flex min-w-0 items-baseline gap-4">
-            <span className="shrink-0 font-mono text-[13px] text-(--dim)">
+          <span className="tabular font-mono text-xs text-(--dim) md:col-span-2">
+            <span className="mr-3 text-(--accent)">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="flex min-w-0 flex-col gap-1.5">
-              <span className={primaryClassName}>{item.primary}</span>
-              <span className={secondaryClassName}>{item.secondary}</span>
-            </span>
+            {item.date}
           </span>
-          <span className="shrink-0 font-mono text-[13px] text-(--dim)">
-            {actionLabel}
+
+          <span className="font-display text-base font-medium text-(--text) transition-colors group-hover:text-(--accent) md:col-span-7">
+            {item.title}
+          </span>
+
+          <span className="flex items-center justify-between gap-3 font-mono text-[11px] text-(--dim) md:col-span-3 md:justify-end">
+            {item.readingTime && (
+              <span className="tabular">{item.readingTime}</span>
+            )}
+            <span className="transition-transform group-hover:translate-x-0.5 group-hover:text-(--accent)">
+              ler →
+            </span>
           </span>
         </a>
       ))}

@@ -4,80 +4,108 @@ import { DecryptedText } from "./decrypted-text";
 
 const RESUME_URL = `${BASE_PATH}/resumee.pdf`;
 
+const TELEMETRY_ROWS = [
+  { label: "foco", value: "Data Platforms & Multi-Agent AI" },
+  { label: "stack", value: "Python · BigQuery · Vertex AI · dbt" },
+  { label: "base", value: "Brasil · UTC-4" },
+] as const;
+
 export function Hero() {
   return (
     <section
       id="top"
-      className="px-[clamp(18px,5vw,56px)] pt-[clamp(56px,10vw,120px)] pb-[clamp(48px,7vw,88px)]"
+      className="px-[clamp(20px,5vw,64px)] pt-[clamp(64px,11vw,128px)] pb-[clamp(56px,8vw,96px)]"
     >
       <Container>
-        <div
-          data-reveal
-          className="flex flex-col gap-5 border border-(--border) bg-(--panel) p-[clamp(20px,3vw,36px)]"
-        >
-          <div className="flex items-center gap-2 font-mono text-xs text-(--dim)">
-            <span className="h-2.25 w-2.25 rounded-full bg-(--accent)" />
-            <span className="h-2.25 w-2.25 rounded-full bg-(--border)" />
-            <span className="h-2.25 w-2.25 rounded-full bg-(--border)" />
-            <span className="ml-2">~/carvalhocaio</span>
+        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col gap-6 lg:col-span-8">
+            <div className="inline-flex w-fit items-center gap-2.5 border border-(--border) bg-(--surface) px-3 py-1.5 font-mono text-[11px] text-(--dim)">
+              <span
+                className="h-2 w-2 animate-[pulse-dot_2.2s_ease-in-out_infinite] rounded-full bg-(--accent) motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+              <span>
+                status: trabalhando na{" "}
+                <a
+                  href="https://www.scheffer.agr.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-(--text) underline decoration-(--border) underline-offset-3 transition-colors hover:text-(--accent)"
+                >
+                  Scheffer
+                </a>
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <p className="font-mono text-xs tracking-wide text-(--dim)">
+                <span className="text-(--accent)">$</span> whoami
+              </p>
+
+              <h1 className="font-display text-[clamp(44px,8.5vw,96px)] leading-[0.94] font-bold tracking-[-0.035em] text-(--text)">
+                <DecryptedText
+                  text="Caio"
+                  encryptedClassName="text-(--accent)"
+                  speed={26}
+                />
+                <DecryptedText
+                  text=" Carvalho"
+                  encryptedClassName="text-(--accent)"
+                  speed={26}
+                />
+              </h1>
+
+              <p className="font-mono text-xs tracking-wide text-(--accent) sm:text-[13px]">
+                engenheiro de dados · python · gcp · llms
+              </p>
+            </div>
+
+            <p className="max-w-[58ch] text-[15px] leading-[1.65] text-(--dim) sm:text-base">
+              Construo plataformas de dados em escala e sistemas multi-agentes
+              em produção — do CDC e modelagem analítica no BigQuery a agentes
+              no Vertex AI.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1 font-mono">
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-(--accent) bg-(--accent) px-5 py-2.5 text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
+              >
+                [ ver_currículo ]
+              </a>
+              <a
+                href="mailto:caiocarvalho.py@gmail.com"
+                className="border border-(--border) bg-(--surface) px-5 py-2.5 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:bg-(--surface-interactive) hover:text-(--accent)"
+              >
+                [ email ]
+              </a>
+            </div>
           </div>
 
-          <p className="font-mono text-[13px] text-(--dim)">
-            <span className="text-(--accent)">$</span> whoami
-          </p>
-
-          <h1 className="font-sans text-[clamp(40px,8vw,92px)] leading-[0.98] font-bold tracking-[-0.02em] text-(--text)">
-            <DecryptedText
-              text="Caio"
-              encryptedClassName="text-(--accent)"
-              speed={35}
-            />
-            <DecryptedText
-              text=" Carvalho"
-              encryptedClassName="text-(--accent)"
-              speed={35}
-            />
-          </h1>
-
-          <p className="font-mono text-[13px] tracking-[0.02em] text-(--accent)">
-            engenheiro de dados | python · gcp · llms
-          </p>
-
-          <p className="max-w-[62ch] text-sm leading-relaxed text-(--dim)">
-            Construo plataformas de dados em escala e sistemas multi-agentes em
-            produção — do CDC e modelagem analítica no BigQuery a agentes no
-            Vertex AI.
-          </p>
-
-          <div className="flex items-center gap-2.25 font-mono text-xs text-(--dim)">
-            <span className="h-2 w-2 animate-[pulse-dot_2s_ease-in-out_infinite] rounded-full bg-(--accent) motion-reduce:animate-none" />
-            status: trabalhando na{" "}
-            <a
-              href="https://www.scheffer.agr.br/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-(--text) underline decoration-(--border) underline-offset-2 transition-colors hover:text-(--accent) active:text-(--accent)"
-            >
-              Scheffer
-            </a>
-          </div>
-
-          <div className="mt-0.5 flex flex-wrap gap-3 font-mono">
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-(--accent) px-4.5 py-2.75 text-[13px] text-(--bg) transition-opacity hover:opacity-90 active:opacity-90"
-            >
-              [ ver_currículo ]
-            </a>
-            <a
-              href="mailto:caiocarvalho.py@gmail.com"
-              className="border border-(--border) px-4.5 py-2.5 text-[13px] text-(--text) transition-colors hover:border-(--accent) hover:text-(--accent) active:border-(--accent) active:text-(--accent)"
-            >
-              [ email ]
-            </a>
-          </div>
+          <aside
+            aria-label="Telemetria atual"
+            className="border border-(--border) bg-(--surface) p-5 font-mono lg:col-span-4"
+          >
+            <div className="mb-4 flex items-center justify-between border-b border-(--border) pb-3 text-[11px] text-(--dim)">
+              <span>~/telemetry</span>
+              <span className="tabular text-(--accent)">ONLINE</span>
+            </div>
+            <dl className="flex flex-col gap-3.5 text-xs">
+              {TELEMETRY_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex flex-col gap-1 border-b border-dashed border-(--border) pb-3 last:border-b-0 last:pb-0"
+                >
+                  <dt className="text-[10px] tracking-wider text-(--dim) uppercase">
+                    {row.label}
+                  </dt>
+                  <dd className="text-(--text)">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
       </Container>
     </section>

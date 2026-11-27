@@ -1,15 +1,15 @@
+import type { ReactNode } from "react";
+
 export function Container({
   children,
   className = "",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }) {
   return (
-    <div className={`grid grid-cols-12 ${className}`}>
-      <div className="col-span-12 md:col-start-3 md:col-span-8">
-        {children}
-      </div>
+    <div className={`mx-auto w-full max-w-[1160px] ${className}`}>
+      {children}
     </div>
   );
 }

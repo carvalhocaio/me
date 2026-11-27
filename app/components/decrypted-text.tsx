@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import {
   useCallback,
   useEffect,
@@ -23,33 +22,16 @@ type DecryptedTextProps = {
   className?: string;
   parentClassName?: string;
   encryptedClassName?: string;
-} & Omit<ComponentPropsWithoutRef<typeof motion.span>, "children">;
-
-const styles = {
-  wrapper: {
-    display: "inline-block",
-    whiteSpace: "pre-wrap",
-  },
-  srOnly: {
-    position: "absolute",
-    width: "1px",
-    height: "1px",
-    padding: 0,
-    margin: "-1px",
-    overflow: "hidden",
-    clip: "rect(0,0,0,0)",
-    border: 0,
-  },
-} as const;
+} & Omit<ComponentPropsWithoutRef<"span">, "children">;
 
 export function DecryptedText({
   text,
-  speed = 40,
-  maxIterations = 10,
+  speed = 28,
+  maxIterations = 8,
   sequential = true,
   revealDirection = "start",
   useOriginalCharsOnly = true,
-  characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+",
+  characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/_-",
   className = "",
   parentClassName = "",
   encryptedClassName = "",
@@ -103,7 +85,11 @@ export function DecryptedText({
           const offset = Math.floor(revealedSet.size / 2);
           const nextIndex =
             revealedSet.size % 2 === 0 ? middle + offset : middle - offset - 1;
-          if (nextIndex >= 0 && nextIndex < textLength && !revealedSet.has(nextIndex)) {
+          if (
+            nextIndex >= 0 &&
+            nextIndex < textLength &&
+            !revealedSet.has(nextIndex)
+          ) {
             return nextIndex;
           }
           for (let i = 0; i < textLength; i++) {
@@ -119,9 +105,20 @@ export function DecryptedText({
   );
 
   const triggerDecrypt = useCallback(() => {
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setIsAnimating(false);
+      setIsDecrypted(true);
+      setDisplayText(text);
+      return;
+    }
+
     setRevealedIndices(new Set());
     setIsAnimating(true);
-  }, []);
+  }, [text]);
 
   useEffect(() => {
     if (!isAnimating) return;
@@ -158,7 +155,15 @@ export function DecryptedText({
     }, speed);
 
     return () => clearInterval(intervalRef.current);
-  }, [isAnimating, text, speed, maxIterations, sequential, shuffleText, getNextIndex]);
+  }, [
+    isAnimating,
+    text,
+    speed,
+    maxIterations,
+    sequential,
+    shuffleText,
+    getNextIndex,
+  ]);
 
   useEffect(() => {
     const node = containerRef.current;
@@ -181,25 +186,27 @@ export function DecryptedText({
   }, [hasAnimated, triggerDecrypt]);
 
   return (
-    <motion.span
-      className={parentClassName}
+    <span
       ref={containerRef}
-      style={styles.wrapper}
+      className={`inline-block whitespace-pre-wrap ${parentClassName}`}
       {...props}
     >
-      <span style={styles.srOnly}>{text}</span>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {displayText.split("").map((char, index) => {
           const isRevealedOrDone =
-            revealedIndices.has(index) || (!isAnimating && isDecrypted);
+            !isAnimating || revealedIndices.has(index) || isDecrypted;
           return (
             // biome-ignore lint/suspicious/noArrayIndexKey: characters reshuffle in place, index is the stable identity here
-            <span key={index} className={isRevealedOrDone ? className : encryptedClassName}>
+            <span
+              key={index}
+              className={isRevealedOrDone ? className : encryptedClassName}
+            >
               {char}
             </span>
           );
         })}
       </span>
-    </motion.span>
+    </span>
   );
 }

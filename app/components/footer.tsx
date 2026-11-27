@@ -4,13 +4,13 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="px-[clamp(18px,5vw,56px)] py-6">
+    <footer className="border-t border-(--border) px-[clamp(20px,5vw,64px)] py-7">
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-(--dim)">
-          <span>@ {year} carvalhocaio</span>
+          <span className="tabular">© {year} carvalhocaio</span>
           <a
             href="#top"
-            className="transition-colors hover:text-(--accent) active:text-(--accent)"
+            className="transition-colors hover:text-(--accent)"
           >
             voltar_ao_topo ↑
           </a>

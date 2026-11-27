@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
 
@@ -14,15 +14,17 @@ function readTheme(): Theme {
     : "dark";
 }
 
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>("dark");
+function getServerSnapshot(): Theme {
+  return "dark";
+}
 
-  useEffect(() => {
-    setTheme(readTheme());
-    const onChange = () => setTheme(readTheme());
-    window.addEventListener(THEME_EVENT, onChange);
-    return () => window.removeEventListener(THEME_EVENT, onChange);
-  }, []);
+function subscribe(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  return () => window.removeEventListener(THEME_EVENT, callback);
+}
+
+export function useTheme() {
+  const theme = useSyncExternalStore(subscribe, readTheme, getServerSnapshot);
 
   const toggleTheme = useCallback(() => {
     const next: Theme = readTheme() === "dark" ? "light" : "dark";
