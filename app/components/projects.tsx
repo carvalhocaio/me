@@ -18,42 +18,9 @@ type ProjectCardData = {
   description: string;
   tags: string[];
   stars: number;
-  featured: boolean;
 };
 
-const CURATED_METADATA: Record<
-  string,
-  { description?: string; tags: string[]; featured?: boolean }
-> = {
-  "karasu-eval": {
-    description:
-      "Framework de avaliação automatizada (LLM Evals) para agentes e pipelines de IA — métricas determinísticas, LLM-as-a-judge e regressão contínua.",
-    tags: ["Python", "LLM Evals", "Vertex AI", "CI/CD"],
-    featured: true,
-  },
-};
-
-const FALLBACK_PROJECTS: ProjectCardData[] = [
-  {
-    name: "karasu-eval",
-    url: "https://github.com/carvalhocaio/karasu-eval",
-    description:
-      "Framework de avaliação automatizada (LLM Evals) para agentes e pipelines de IA — métricas determinísticas, LLM-as-a-judge e regressão contínua.",
-    tags: ["Python", "LLM Evals", "Vertex AI", "CI/CD"],
-    stars: 0,
-    featured: true,
-  },
-];
-
-const BENTO_SPANS = [
-  "md:col-span-7",
-  "md:col-span-5",
-  "md:col-span-5",
-  "md:col-span-7",
-] as const;
-
-function buildTags(repo: GitHubRepo, curatedTags?: string[]): string[] {
-  if (curatedTags && curatedTags.length > 0) return curatedTags;
+function buildTags(repo: GitHubRepo): string[] {
   const tags: string[] = [];
   if (repo.language) tags.push(repo.language);
   if (repo.topics) {
@@ -75,37 +42,24 @@ async function getLatestProjects(): Promise<ProjectCardData[]> {
       headers.Authorization = `Bearer ${process.env.GH_TOKEN}`;
     }
     const res = await fetch(
-      "https://api.github.com/users/carvalhocaio/repos?type=owner&sort=pushed&direction=desc&per_page=12",
+      "https://api.github.com/users/carvalhocaio/repos?type=owner&sort=pushed&direction=desc&per_page=10",
       { headers },
     );
-    if (!res.ok) return FALLBACK_PROJECTS;
+    if (!res.ok) return [];
 
     const repos = (await res.json()) as GitHubRepo[];
-    const filtered = repos
+    return repos
       .filter((repo) => !repo.fork && !repo.archived && repo.name !== "me")
-      .slice(0, 4);
-
-    if (filtered.length === 0) return FALLBACK_PROJECTS;
-
-    const mapped: ProjectCardData[] = filtered.map((repo) => {
-      const curated = CURATED_METADATA[repo.name];
-      return {
+      .slice(0, 4)
+      .map((repo) => ({
         name: repo.name,
         url: repo.html_url,
-        description:
-          curated?.description ??
-          repo.description ??
-          "Repositório público no GitHub.",
-        tags: buildTags(repo, curated?.tags),
+        description: repo.description ?? "Ainda sem descrição.",
+        tags: buildTags(repo),
         stars: repo.stargazers_count,
-        featured: Boolean(curated?.featured),
-      };
-    });
-
-    mapped.sort((a, b) => Number(b.featured) - Number(a.featured));
-    return mapped;
+      }));
   } catch {
-    return FALLBACK_PROJECTS;
+    return [];
   }
 }
 
@@ -136,32 +90,37 @@ export async function Projects() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-          {projects.map((project, index) => {
-            const spanClass = BENTO_SPANS[index] ?? "md:col-span-6";
-            return (
+        {projects.length === 0 ? (
+          <p data-reveal className="text-sm text-(--dim)">
+            Não foi possível carregar os projetos agora — confira direto no{" "}
+            <a
+              href="https://github.com/carvalhocaio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-(--accent) underline underline-offset-4"
+            >
+              GitHub
+            </a>
+            .
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {projects.map((project, index) => (
               <a
                 key={project.name}
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-reveal
-                className={`group block ${spanClass}`}
+                className="group block"
               >
-                <SpotlightCard className="flex h-full flex-col justify-between gap-6 border border-(--border) bg-(--surface) p-6 transition-colors group-hover:border-(--accent-border) group-hover:bg-(--surface-interactive)">
+                <SpotlightCard className="flex h-full flex-col justify-between gap-6 border border-(--border) bg-(--surface) p-6 transition-colors group-hover:bg-(--surface-interactive)">
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-3 font-mono text-xs">
-                      <div className="flex items-center gap-2.5">
-                        <span className="tabular text-(--accent)">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        {project.featured && (
-                          <span className="border border-(--accent-border) bg-(--accent-soft) px-1.5 py-0.5 text-[10px] text-(--accent) uppercase">
-                            flagship
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-(--dim) transition-transform group-hover:translate-x-0.5 group-hover:text-(--accent)">
+                      <span className="tabular text-(--accent)">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-(--dim) transition-all group-hover:translate-x-1 group-hover:text-(--accent)">
                         abrir →
                       </span>
                     </div>
@@ -170,7 +129,7 @@ export async function Projects() {
                       ./{project.name}
                     </h3>
 
-                    <p className="max-w-[60ch] text-sm leading-relaxed text-(--dim)">
+                    <p className="max-w-[58ch] text-sm leading-relaxed text-(--dim)">
                       {project.description}
                     </p>
                   </div>
@@ -194,9 +153,9 @@ export async function Projects() {
                   </div>
                 </SpotlightCard>
               </a>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </Container>
     </section>
   );

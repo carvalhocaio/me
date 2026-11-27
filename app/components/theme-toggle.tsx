@@ -2,7 +2,7 @@
 
 import { useTheme } from "@/app/lib/use-theme";
 
-const THEME_LABELS = { dark: "sumi", light: "washi" } as const;
+const THEME_LABELS = { dark: "obsidian", light: "washi" } as const;
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();

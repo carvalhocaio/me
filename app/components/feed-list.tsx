@@ -46,24 +46,38 @@ export function FeedList({
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group grid grid-cols-1 items-baseline gap-3 border-b border-(--border) px-3 py-5 transition-colors hover:bg-(--surface) md:grid-cols-12 md:gap-4"
+          className="group grid grid-cols-1 items-center gap-3 border-b border-(--border) px-3 py-5 transition-colors hover:bg-(--surface) md:grid-cols-12 md:gap-4"
         >
-          <span className="tabular font-mono text-xs text-(--dim) md:col-span-2">
-            <span className="mr-3 text-(--accent)">
+          <span className="tabular flex items-center gap-3 font-mono text-xs text-(--dim) md:col-span-3">
+            <span className="text-(--accent)">
               {String(index + 1).padStart(2, "0")}
             </span>
-            {item.date}
+            <span>{item.date}</span>
           </span>
 
-          <span className="font-display text-base font-medium text-(--text) transition-colors group-hover:text-(--accent) md:col-span-7">
-            {item.title}
-          </span>
-
-          <span className="flex items-center justify-between gap-3 font-mono text-[11px] text-(--dim) md:col-span-3 md:justify-end">
-            {item.readingTime && (
-              <span className="tabular">{item.readingTime}</span>
+          <div className="flex flex-col gap-2 md:col-span-7">
+            <span className="font-display text-base font-medium text-(--text) transition-colors group-hover:text-(--accent) sm:text-[17px]">
+              {item.title}
+            </span>
+            {item.tags && item.tags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 font-mono">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-(--border) bg-(--bg) px-1.5 py-0.5 text-[10px] text-(--dim)"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
             )}
-            <span className="transition-transform group-hover:translate-x-0.5 group-hover:text-(--accent)">
+          </div>
+
+          <span className="flex items-center justify-between gap-3 font-mono text-xs text-(--dim) md:col-span-2 md:justify-end">
+            {item.readingTime && (
+              <span className="tabular text-[11px]">{item.readingTime}</span>
+            )}
+            <span className="transition-all group-hover:translate-x-1 group-hover:text-(--accent)">
               ler →
             </span>
           </span>

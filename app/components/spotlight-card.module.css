@@ -4,6 +4,7 @@
   --mouse-x: 50%;
   --mouse-y: 50%;
   --spotlight-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  --spotlight-border: color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 .spotlight::before {
@@ -11,22 +12,45 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    420px circle at var(--mouse-x) var(--mouse-y),
+    400px circle at var(--mouse-x) var(--mouse-y),
     var(--spotlight-color),
     transparent 70%
   );
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-border),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
   pointer-events: none;
 }
 
 .spotlight:hover::before,
-.spotlight:focus-within::before {
+.spotlight:focus-within::before,
+.spotlight:hover::after,
+.spotlight:focus-within::after {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spotlight::before {
+  .spotlight::before,
+  .spotlight::after {
     display: none;
   }
 }
