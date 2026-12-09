@@ -15,10 +15,10 @@ const LINKS = [
     url: "https://github.com/carvalhocaio",
   },
   {
-    id: "dt",
-    label: "dev.to",
-    desc: "artigos técnicos",
-    url: "https://dev.to/carvalhocaio",
+    id: "dn",
+    label: "densho",
+    desc: "pergaminhos técnicos e arquitetura",
+    url: "https://carvalhocaio.github.io/densho/",
   },
 ] as const;
 

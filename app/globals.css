@@ -28,7 +28,7 @@
   --text: #111114;
   --dim: #5c5c66;
   --border: rgba(17, 17, 20, 0.09);
-  --accent: #ea580c;
+  --accent: #c2410c;
   --accent-contrast: #ffffff;
   --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 38%, transparent);
@@ -49,6 +49,7 @@ html[data-theme="light"] {
 body {
   background-color: var(--bg);
   color: var(--text);
+  overflow-x: clip;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;

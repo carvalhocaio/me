@@ -1,3 +1,4 @@
+import { DENSHO_BASE_URL } from "@/app/lib/densho";
 import { Container } from "./container";
 
 export function Footer() {
@@ -7,12 +8,23 @@ export function Footer() {
     <footer className="border-t border-(--border) px-[clamp(20px,5vw,64px)] py-7">
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-(--dim)">
-          <span className="tabular">© {year} carvalhocaio</span>
+          <div className="flex items-center gap-3">
+            <span className="tabular">© {year} carvalhocaio</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href={DENSHO_BASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-(--accent)"
+            >
+              densho 伝書
+            </a>
+          </div>
           <a
             href="#top"
             className="transition-colors hover:text-(--accent)"
           >
-            voltar_ao_topo ↑
+            voltar ao topo ↑
           </a>
         </div>
       </Container>

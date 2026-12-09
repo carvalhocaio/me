@@ -112,9 +112,9 @@ export async function Projects() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-reveal
-                className="group block"
+                className="group block h-full"
               >
-                <SpotlightCard className="flex h-full flex-col justify-between gap-6 border border-(--border) bg-(--surface) p-6 transition-colors group-hover:bg-(--surface-interactive)">
+                <SpotlightCard className="flex h-full flex-col justify-between gap-6 border border-(--border) bg-(--surface) p-6 transition-colors duration-300 group-hover:border-(--accent-border) group-hover:bg-(--surface-interactive)">
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-3 font-mono text-xs">
                       <span className="tabular text-(--accent)">

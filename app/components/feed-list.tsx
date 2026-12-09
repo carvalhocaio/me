@@ -2,6 +2,8 @@ type FeedItem = {
   key: string | number;
   href: string;
   title: string;
+  description?: string;
+  track?: string;
   date: string;
   readingTime?: string;
   tags?: string[];
@@ -46,19 +48,29 @@ export function FeedList({
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group grid grid-cols-1 items-center gap-3 border-b border-(--border) px-3 py-5 transition-colors hover:bg-(--surface) md:grid-cols-12 md:gap-4"
+          className="group grid grid-cols-1 items-start gap-3 border-b border-(--border) px-3 py-5 transition-colors hover:bg-(--surface) md:grid-cols-12 md:items-center md:gap-4"
         >
-          <span className="tabular flex items-center gap-3 font-mono text-xs text-(--dim) md:col-span-3">
+          <div className="tabular flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-(--dim) md:col-span-3">
             <span className="text-(--accent)">
               {String(index + 1).padStart(2, "0")}
             </span>
             <span>{item.date}</span>
-          </span>
+            {item.track && (
+              <span className="text-[10px] tracking-wide text-(--dim) uppercase md:basis-full md:pl-7">
+                {item.track}
+              </span>
+            )}
+          </div>
 
           <div className="flex flex-col gap-2 md:col-span-7">
             <span className="font-display text-base font-medium text-(--text) transition-colors group-hover:text-(--accent) sm:text-[17px]">
               {item.title}
             </span>
+            {item.description && (
+              <p className="line-clamp-2 max-w-[62ch] text-xs leading-relaxed text-(--dim)">
+                {item.description}
+              </p>
+            )}
             {item.tags && item.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 font-mono">
                 {item.tags.map((tag) => (

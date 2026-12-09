@@ -4,19 +4,19 @@ import { SpotlightCard } from "./spotlight-card";
 const FOCUS = [
   {
     n: "01",
-    title: "pipelines_de_dados",
+    title: "Pipeline de Dados",
     desc: "Ingestão, CDC e modelagem analítica em escala — Oracle LogMiner → BigQuery, Airflow, dltHub, dbt + MetricFlow e governança no OpenMetadata.",
     tags: ["BigQuery", "dbt", "Airflow", "dltHub"],
   },
   {
     n: "02",
-    title: "agentes_de_ia",
+    title: "Agentes de IA",
     desc: "Sistemas multi-agentes em produção — Google ADK no Vertex AI, servidores MCP, RAG, guardrails de execução e avaliação automatizada (evals).",
     tags: ["Vertex AI", "Google ADK", "MCP", "Evals"],
   },
   {
     n: "03",
-    title: "arquitetura_backend",
+    title: "Arquitetura Backend",
     desc: "APIs e plataformas onde dados e inteligência se encontram — serviços em Python (FastAPI), produtos de dados fullstack (Next.js) e integrações corporativas.",
     tags: ["Python", "FastAPI", "Next.js", "GCP"],
   },
@@ -47,7 +47,7 @@ export function Now() {
             <SpotlightCard
               key={item.n}
               data-reveal
-              className="flex flex-col justify-between gap-6 border border-(--border) bg-(--surface) p-6 transition-colors hover:border-(--accent-border)"
+              className="flex flex-col justify-between gap-6 border border-(--border) bg-(--surface) p-6 transition-colors duration-300 hover:border-(--accent-border)"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between font-mono text-xs">
@@ -56,7 +56,7 @@ export function Now() {
                     ativo
                   </span>
                 </div>
-                <h3 className="font-mono text-base font-semibold text-(--text)">
+                <h3 className="font-display text-lg font-semibold tracking-tight text-(--text)">
                   {item.title}
                 </h3>
                 <p className="text-sm leading-relaxed text-(--dim)">

@@ -1,18 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Container } from "./container";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV_LINKS = [
   { index: "01", href: "#now", label: "agora" },
   { index: "02", href: "#projects", label: "projetos" },
-  { index: "03", href: "#posts", label: "posts" },
+  { index: "03", href: "#densho", label: "densho" },
   { index: "04", href: "#connect", label: "contato" },
 ] as const;
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   return (
     <header className="sticky top-0 z-30 border-b border-(--border) bg-(--header-bg) px-[clamp(20px,5vw,64px)] py-3.5 font-mono backdrop-blur-md">

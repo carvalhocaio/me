@@ -1,17 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const EMAIL = "caiocarvalho.py@gmail.com";
 
 export function CopyEmailButton() {
   const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // clipboard unavailable — nothing to do
     }
@@ -42,14 +52,14 @@ export function CopyEmailButton() {
               : "border border-(--border) bg-(--bg) px-4 py-2 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:text-(--accent)"
           }
         >
-          {copied ? "[ copiado ✓ ]" : "[ copiar_email ]"}
+          {copied ? "[ copiado ✓ ]" : "[ copiar email ]"}
         </button>
 
         <a
           href={`mailto:${EMAIL}`}
           className="border border-(--border) px-4 py-2 text-xs text-(--dim) transition-colors hover:border-(--accent-border) hover:text-(--text)"
         >
-          [ abrir_cliente ]
+          [ abrir cliente ]
         </a>
       </div>
     </div>

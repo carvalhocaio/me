@@ -24,7 +24,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Caio Carvalho (@carvalhocaio)",
-  description: "Engenheiro de Dados — Python, GCP, LLMs.",
+  description:
+    "Engenheiro de Dados — plataformas de dados na GCP, Python e sistemas multi-agentes.",
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('cc2-theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
