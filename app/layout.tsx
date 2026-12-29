@@ -105,7 +105,10 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          // trespass-ignore-next-line: xss-dangerouslysetinnerhtml — static theme bootstrap, no user input
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
       </head>
       <body
         className="min-h-screen font-sans antialiased"
@@ -117,6 +120,7 @@ export default function RootLayout({
         {children}
         <script
           type="application/ld+json"
+          // trespass-ignore-next-line: xss-dangerouslysetinnerhtml — static JSON-LD constant, no user input
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
         />
       </body>
