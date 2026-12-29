@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { THEME_EVENT } from "@/app/lib/theme";
 
 const VERTEX_SHADER = `
   uniform float uTime;
@@ -76,7 +77,7 @@ function getThemePalette(theme: string | null) {
   const isLight = theme === "light";
   return {
     baseColor: new THREE.Color(isLight ? "#52525b" : "#71717a"),
-    accentColor: new THREE.Color(isLight ? "#c2410c" : "#f97316"),
+    accentColor: new THREE.Color(isLight ? "#ad390a" : "#f97316"),
     baseOpacity: isLight ? 0.34 : 0.42,
   };
 }
@@ -196,7 +197,7 @@ export function KaresansuiCanvas() {
         renderer.render(scene, camera);
       }
     };
-    window.addEventListener("cc2-theme-change", handleThemeChange);
+    window.addEventListener(THEME_EVENT, handleThemeChange);
 
     const targetMouse = new THREE.Vector2(1.0, 0.0);
     let targetMouseActive = 0.0;
@@ -311,7 +312,7 @@ export function KaresansuiCanvas() {
       if (rafId !== 0) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      window.removeEventListener("cc2-theme-change", handleThemeChange);
+      window.removeEventListener(THEME_EVENT, handleThemeChange);
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("mouseleave", handlePointerLeave);
       document.removeEventListener("visibilitychange", handleVisibilityChange);

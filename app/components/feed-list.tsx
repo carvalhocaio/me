@@ -1,3 +1,5 @@
+import { NewTabHint } from "./new-tab-hint";
+
 type FeedItem = {
   key: string | number;
   href: string;
@@ -33,6 +35,7 @@ export function FeedList({
           className="text-(--accent) underline underline-offset-4"
         >
           {emptyLinkLabel}
+          <NewTabHint />
         </a>
         .
       </p>
@@ -93,6 +96,7 @@ export function FeedList({
               ler →
             </span>
           </span>
+          <NewTabHint />
         </a>
       ))}
     </div>

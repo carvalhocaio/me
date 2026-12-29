@@ -1,5 +1,6 @@
 import { Container } from "./container";
 import { SpotlightCard } from "./spotlight-card";
+import { NewTabHint } from "./new-tab-hint";
 
 type GitHubRepo = {
   name: string;
@@ -128,9 +129,10 @@ export async function Projects() {
             href="https://github.com/carvalhocaio?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
+            className="inline-flex min-h-11 items-center font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
           >
             git remote -v →
+            <NewTabHint />
           </a>
         </div>
 
@@ -144,6 +146,7 @@ export async function Projects() {
               className="text-(--accent) underline underline-offset-4"
             >
               GitHub
+              <NewTabHint />
             </a>
             .
           </p>
@@ -196,6 +199,7 @@ export async function Projects() {
                     )}
                   </div>
                 </SpotlightCard>
+                <NewTabHint />
               </a>
             ))}
           </div>

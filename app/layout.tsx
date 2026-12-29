@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { AnchorFocus } from "./components/anchor-focus";
 import { Header } from "./components/header";
 import { RevealController } from "./components/reveal-controller";
 import { SITE_URL } from "./lib/site";
+import { LEGACY_THEME_STORAGE_KEY, THEME_STORAGE_KEY } from "./lib/theme";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -62,6 +64,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+export const viewport: Viewport = {
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#08080a" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f0" },
+  ],
+};
+
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -90,7 +100,7 @@ const PERSON_JSON_LD = {
   ],
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('cc2-theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+const THEME_INIT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');var p=null;try{p=localStorage.getItem('${THEME_STORAGE_KEY}');if(p===null){var o=localStorage.getItem('${LEGACY_THEME_STORAGE_KEY}');if(o==='dark'||o==='light'){p=o;localStorage.setItem('${THEME_STORAGE_KEY}',o);}localStorage.removeItem('${LEGACY_THEME_STORAGE_KEY}');}}catch(e){}if(p!=='dark'&&p!=='light'){p='system';}var t=p;if(p==='system'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);d.setAttribute('data-theme-preference',p);})();`;
 
 export default function RootLayout({
   children,
@@ -114,7 +124,14 @@ export default function RootLayout({
         className="min-h-screen font-sans antialiased"
         suppressHydrationWarning
       >
+        <a
+          href="#main"
+          className="sr-only z-50 border border-(--accent) bg-(--bg) px-4 py-3 font-mono text-xs text-(--text) focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:inline-flex focus:min-h-11 focus:items-center"
+        >
+          pular para o conteúdo
+        </a>
         <div className="noise-overlay" aria-hidden="true" />
+        <AnchorFocus />
         <RevealController />
         <Header />
         {children}

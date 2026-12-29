@@ -1,5 +1,6 @@
 import { Container } from "./container";
 import { CopyEmailButton } from "./copy-email-button";
+import { NewTabHint } from "./new-tab-hint";
 
 const LINKS = [
   {
@@ -65,6 +66,7 @@ export function Connect() {
                 <span className="shrink-0 text-xs text-(--dim) transition-transform group-hover:translate-x-0.5 group-hover:text-(--accent)">
                   →
                 </span>
+                <NewTabHint />
               </a>
             ))}
           </div>

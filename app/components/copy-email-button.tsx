@@ -4,8 +4,18 @@ import { useEffect, useRef, useState } from "react";
 
 const EMAIL = "caiocarvalho.py@gmail.com";
 
+type CopyStatus = "idle" | "copied" | "failed";
+
+const STATUS_MESSAGES: Record<CopyStatus, string> = {
+  idle: "",
+  copied: "Email copiado para a área de transferência.",
+  failed:
+    "Não foi possível copiar. Selecione o email acima e copie manualmente.",
+};
+
 export function CopyEmailButton() {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<CopyStatus>("idle");
+  const copied = status === "copied";
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -19,12 +29,12 @@ export function CopyEmailButton() {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      timeoutRef.current = setTimeout(() => setCopied(false), 2000);
+      setStatus("copied");
     } catch {
-      // clipboard unavailable — nothing to do
+      setStatus("failed");
     }
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => setStatus("idle"), 4000);
   };
 
   return (
@@ -45,11 +55,10 @@ export function CopyEmailButton() {
         <button
           type="button"
           onClick={handleCopy}
-          aria-live="polite"
           className={
             copied
-              ? "border border-(--accent) bg-(--accent-soft) px-4 py-2 text-xs text-(--accent) transition-colors"
-              : "border border-(--border) bg-(--bg) px-4 py-2 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:text-(--accent)"
+              ? "inline-flex min-h-11 items-center border border-(--accent) bg-(--accent-soft) px-4 py-2 text-xs text-(--accent) transition-colors"
+              : "inline-flex min-h-11 items-center border border-(--border) bg-(--bg) px-4 py-2 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:text-(--accent)"
           }
         >
           {copied ? "[ copiado ✓ ]" : "[ copiar email ]"}
@@ -57,11 +66,18 @@ export function CopyEmailButton() {
 
         <a
           href={`mailto:${EMAIL}`}
-          className="border border-(--border) px-4 py-2 text-xs text-(--dim) transition-colors hover:border-(--accent-border) hover:text-(--text)"
+          className="inline-flex min-h-11 items-center border border-(--border) px-4 py-2 text-xs text-(--dim) transition-colors hover:border-(--accent-border) hover:text-(--text)"
         >
           [ abrir cliente ]
         </a>
       </div>
+
+      <p
+        role="status"
+        className={status === "failed" ? "text-xs text-(--text)" : "sr-only"}
+      >
+        {STATUS_MESSAGES[status]}
+      </p>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { SITE_TIME_ZONE } from "./site";
+
 export const DENSHO_BASE_URL = "https://carvalhocaio.github.io/densho";
 
 export type DenshoTrack = {
@@ -69,6 +71,7 @@ const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
   day: "2-digit",
   month: "short",
   year: "numeric",
+  timeZone: SITE_TIME_ZONE,
 });
 
 type TagsJson = {

@@ -4,28 +4,47 @@ Site pessoal de [Caio Carvalho](https://carvalhocaio.github.io/me/) — engenhei
 
 ## Stack
 
-- [Next.js](https://nextjs.org) (App Router) + TypeScript
+- [Next.js](https://nextjs.org) 16 (App Router) + TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [Three.js](https://threejs.org) — campo de ondas *Karesansui* em GLSL no Hero
 - Export estático (`output: 'export'`) — sem servidor, publicado como site estático
-- Fontes Space Grotesk / Inter / JetBrains Mono
+- Fontes Space Grotesk / Inter / JetBrains Mono (`next/font/google`)
 
 ## Estrutura
 
-Cada seção da página é um componente em `app/components/`: `header`, `hero` (com `KaresansuiCanvas`), `now` (frentes atuais em dados, agentes de IA e arquitetura backend), `projects` (os 4 repositórios públicos do GitHub atualizados mais recentemente, buscados no build), `posts` (destaque e pergaminhos recentes do [Densho](https://carvalhocaio.github.io/densho/), buscados no build via `app/lib/densho.ts`), `connect` e `footer`. O currículo atualizado fica em `public/resumee.pdf`, gerado a partir de `resume/resume.html`.
+Cada seção da página é um componente em `app/components/`:
+
+- `header` — navegação entre seções, menu mobile e o seletor de tema
+- `hero` — apresentação, com o `KaresansuiCanvas` (quadro estático na carga; anima a partir da primeira interação, a 30 fps)
+- `now` — frentes atuais em dados, agentes de IA e arquitetura backend
+- `projects` — o [trespass](https://github.com/carvalhocaio/trespass) fixo no primeiro card e os repositórios públicos com push mais recente nos demais, buscados no build. Destaques em `FEATURED_REPOS` e descrições em pt-BR em `DESCRIPTIONS_PT`
+- `posts` — destaque e pergaminhos recentes do [Densho](https://carvalhocaio.github.io/densho/), buscados no build via `app/lib/densho.ts`
+- `connect` e `footer`
+
+Outros pontos:
+
+- **Tema** — `auto` (segue o `prefers-color-scheme` do sistema), `obsidian` e `washi`. A escolha fica no `localStorage` (`theme-preference`) e é aplicada por um script inline antes da pintura, sem flash de tema errado.
+- **SEO** — metadata, Open Graph e Twitter Card em `app/layout.tsx`, imagem de compartilhamento em `public/og.png`, `app/sitemap.ts`, `app/robots.ts` e JSON-LD `Person`. URLs e fuso horário do site em `app/lib/site.ts`.
+- **404** — `app/not-found.tsx`, exportada como `404.html`.
+- **Acessibilidade** — skip link, foco visível, alvos de toque de 44 px, conteúdo legível sem JavaScript e suporte a `prefers-reduced-motion`.
 
 ## Desenvolvimento local
 
-```bash
+```fish
 npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+Abra [http://localhost:3000](http://localhost:3000). Para checar tipos e lint:
+
+```fish
+npx tsc --noEmit
+npm run lint
+```
 
 ## Currículo
 
-Edite `resume/resume.html` e gere o PDF com o Chrome headless:
+O currículo fica em `public/resumee.pdf`. Edite `resume/resume.html` e gere o PDF com o Chrome headless:
 
 ```fish
 google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/resumee.pdf resume/resume.html
@@ -33,14 +52,24 @@ google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/resumee.pd
 
 ## Build
 
-```bash
+```fish
 npm run build
 ```
 
-Gera o export estático em `dist/`.
+Gera o export estático em `dist/`. Com `GITHUB_ACTIONS=true` o build usa o basePath `/me`, como no GitHub Pages. A busca de repositórios aceita um `GH_TOKEN` opcional, para fugir do limite de requisições anônimas da API do GitHub.
 
 ## Deploy
 
 Publicado no GitHub Pages via GitHub Actions (`.github/workflows/nextjs.yml`), a cada push na `main` e também uma vez por dia (cron), para manter a lista de projetos do GitHub e os pergaminhos do Densho atualizados sem redeploy manual.
 
 Site no ar: **https://carvalhocaio.github.io/me/**
+
+## Segurança
+
+O workflow `.github/workflows/trespass.yml` roda o [Trespass](https://github.com/carvalhocaio/trespass) em push e PR para a `main`, toda segunda-feira e sob demanda. Ele procura segredos, padrões de SAST, riscos de IA/MCP e CVEs das dependências (OSV.dev), falha com achados `high` ou `critical` e envia o relatório SARIF para o Code Scanning do repositório.
+
+Falsos positivos são marcados na própria linha, restritos à regra:
+
+```tsx
+// trespass-ignore-next-line: xss-dangerouslysetinnerhtml — motivo
+```

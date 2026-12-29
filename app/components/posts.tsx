@@ -6,6 +6,7 @@ import {
 import { Container } from "./container";
 import { FeedList } from "./feed-list";
 import { SpotlightCard } from "./spotlight-card";
+import { NewTabHint } from "./new-tab-hint";
 
 export async function Posts() {
   const { items: scrolls, totalCount } = await getDenshoScrolls(5);
@@ -28,9 +29,10 @@ export async function Posts() {
             href={DENSHO_BASE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
+            className="inline-flex min-h-11 items-center font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
           >
             explorar pergaminhos →
+            <NewTabHint />
           </a>
         </div>
 
@@ -63,6 +65,7 @@ export async function Posts() {
                   className="text-(--text) underline decoration-(--border) underline-offset-4 transition-colors hover:text-(--accent)"
                 >
                   Densho
+                  <NewTabHint />
                 </a>
                 : um registro vivo de engenharia para dissecar sistemas
                 complexos, agentes de IA, arquitetura e fundamentos de software.
@@ -73,9 +76,10 @@ export async function Posts() {
               href={DENSHO_BASE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit shrink-0 items-center gap-2 border border-(--accent) bg-(--accent) px-4 py-2 font-mono text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border border-(--accent) bg-(--accent) px-4 py-2 font-mono text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
             >
               [ abrir densho → ]
+              <NewTabHint />
             </a>
           </div>
 
@@ -95,6 +99,7 @@ export async function Posts() {
                   </span>
                 </span>
                 <span className="text-xs text-(--dim)">{track.desc}</span>
+                <NewTabHint />
               </a>
             ))}
           </div>
