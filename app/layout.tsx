@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { AnchorFocus } from "./components/anchor-focus";
 import { Header } from "./components/header";
 import { RevealController } from "./components/reveal-controller";
 import { SITE_URL } from "./lib/site";
@@ -115,7 +116,14 @@ export default function RootLayout({
         className="min-h-screen font-sans antialiased"
         suppressHydrationWarning
       >
+        <a
+          href="#main"
+          className="sr-only z-50 border border-(--accent) bg-(--bg) px-4 py-3 font-mono text-xs text-(--text) focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          pular para o conteúdo
+        </a>
         <div className="noise-overlay" aria-hidden="true" />
+        <AnchorFocus />
         <RevealController />
         <Header />
         {children}

@@ -7,7 +7,7 @@ import { Projects } from "./components/projects";
 
 export default function Home() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Hero />
       <Now />
       <Projects />

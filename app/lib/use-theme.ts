@@ -6,7 +6,6 @@ import { THEME_EVENT, THEME_STORAGE_KEY } from "./theme";
 export type Theme = "dark" | "light";
 export type ThemePreference = "system" | Theme;
 
-
 const LIGHT_QUERY = "(prefers-color-scheme: light)";
 const NEXT_PREFERENCE: Record<ThemePreference, ThemePreference> = {
   system: "dark",
