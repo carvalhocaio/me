@@ -12,7 +12,7 @@ Site pessoal de [Caio Carvalho](https://carvalhocaio.github.io/me/) — engenhei
 
 ## Estrutura
 
-Cada seção da página é um componente em `app/components/`: `header`, `hero` (com `KaresansuiCanvas`), `now` (frentes atuais em dados, agentes de IA e arquitetura backend), `projects` (os 4 repositórios públicos do GitHub atualizados mais recentemente, buscados no build), `posts` (destaque e pergaminhos recentes do [Densho](https://carvalhocaio.github.io/densho/), buscados no build via `app/lib/densho.ts`), `connect` e `footer`. O currículo atualizado fica em `public/resumee.pdf`.
+Cada seção da página é um componente em `app/components/`: `header`, `hero` (com `KaresansuiCanvas`), `now` (frentes atuais em dados, agentes de IA e arquitetura backend), `projects` (os 4 repositórios públicos do GitHub atualizados mais recentemente, buscados no build), `posts` (destaque e pergaminhos recentes do [Densho](https://carvalhocaio.github.io/densho/), buscados no build via `app/lib/densho.ts`), `connect` e `footer`. O currículo atualizado fica em `public/resumee.pdf`, gerado a partir de `resume/resume.html`.
 
 ## Desenvolvimento local
 
@@ -22,6 +22,14 @@ npm run dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000).
+
+## Currículo
+
+Edite `resume/resume.html` e gere o PDF com o Chrome headless:
+
+```fish
+google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/resumee.pdf resume/resume.html
+```
 
 ## Build
 

@@ -69,8 +69,8 @@ export function Hero() {
 
             <p className="max-w-[58ch] text-[15px] leading-[1.65] text-(--dim) sm:text-base">
               Construo plataformas de dados em escala e sistemas multi-agentes
-              em produção — do CDC e modelagem analítica no BigQuery a agentes
-              no Vertex AI.
+              em produção — do lakehouse e modelagem analítica no BigQuery a
+              agentes no Vertex AI.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 font-mono">
