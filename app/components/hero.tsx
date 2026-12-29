@@ -2,6 +2,7 @@ import { BASE_PATH } from "@/app/lib/base-path";
 import { Container } from "./container";
 import { DecryptedText } from "./decrypted-text";
 import { KaresansuiCanvas } from "./karesansui-canvas";
+import { NewTabHint } from "./new-tab-hint";
 
 const RESUME_URL = `${BASE_PATH}/resumee.pdf`;
 
@@ -40,6 +41,7 @@ export function Hero() {
                   className="text-(--text) underline decoration-(--border) underline-offset-3 transition-colors hover:text-(--accent)"
                 >
                   Scheffer
+                  <NewTabHint />
                 </a>
               </span>
             </div>
@@ -81,6 +83,7 @@ export function Hero() {
                 className="inline-flex min-h-11 items-center border border-(--accent) bg-(--accent) px-5 py-2.5 text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
               >
                 [ ver currículo ]
+                <NewTabHint />
               </a>
               <a
                 href="mailto:caiocarvalho.py@gmail.com"
