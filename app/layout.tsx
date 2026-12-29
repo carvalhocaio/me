@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/header";
 import { RevealController } from "./components/reveal-controller";
+import { SITE_URL } from "./lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -22,10 +23,71 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const TITLE = "Caio Carvalho — Engenheiro de Dados";
+const DESCRIPTION =
+  "Engenheiro de Dados — plataformas de dados na GCP, Python e sistemas multi-agentes.";
+
 export const metadata: Metadata = {
-  title: "Caio Carvalho (@carvalhocaio)",
-  description:
-    "Engenheiro de Dados — plataformas de dados na GCP, Python e sistemas multi-agentes.",
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: { default: TITLE, template: "%s · Caio Carvalho" },
+  description: DESCRIPTION,
+  authors: [{ name: "Caio Carvalho", url: SITE_URL }],
+  creator: "Caio Carvalho",
+  keywords: [
+    "engenharia de dados",
+    "data engineering",
+    "Python",
+    "Google Cloud",
+    "BigQuery",
+    "Airflow",
+    "dbt",
+    "agentes de IA",
+  ],
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "profile",
+    locale: "pt_BR",
+    url: "./",
+    siteName: "Caio Carvalho",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "og.png", width: 1200, height: 630, alt: TITLE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["og.png"],
+  },
+  robots: { index: true, follow: true },
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Caio Carvalho",
+  url: SITE_URL,
+  jobTitle: "Engenheiro de Dados",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cuiabá",
+    addressRegion: "MT",
+    addressCountry: "BR",
+  },
+  knowsAbout: [
+    "Engenharia de dados",
+    "Python",
+    "Google Cloud",
+    "BigQuery",
+    "dbt",
+    "Apache Airflow",
+    "Agentes de IA",
+  ],
+  sameAs: [
+    "https://github.com/carvalhocaio",
+    "https://www.linkedin.com/in/1caiocarvalho/",
+    "https://dev.to/carvalhocaio",
+  ],
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('cc2-theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
@@ -53,6 +115,10 @@ export default function RootLayout({
         <RevealController />
         <Header />
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
       </body>
     </html>
   );
