@@ -6,9 +6,10 @@ import { ThemeToggle } from "./theme-toggle";
 
 const NAV_LINKS = [
   { index: "01", href: "#now", label: "agora" },
-  { index: "02", href: "#projects", label: "projetos" },
-  { index: "03", href: "#densho", label: "densho" },
-  { index: "04", href: "#connect", label: "contato" },
+  { index: "02", href: "#journey", label: "trajetória" },
+  { index: "03", href: "#projects", label: "projetos" },
+  { index: "04", href: "#densho", label: "densho" },
+  { index: "05", href: "#connect", label: "contato" },
 ] as const;
 
 export function Header() {

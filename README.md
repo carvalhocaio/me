@@ -17,6 +17,7 @@ Cada seção da página é um componente em `app/components/`:
 - `header` — navegação entre seções, menu mobile e o seletor de tema
 - `hero` — apresentação, com o `KaresansuiCanvas` (quadro estático na carga; anima a partir da primeira interação, a 30 fps)
 - `now` — frentes atuais em dados, agentes de IA e arquitetura backend
+- `journey` — trajetória profissional em uma linha por cargo, com link para o currículo completo
 - `projects` — o [trespass](https://github.com/carvalhocaio/trespass) fixo no primeiro card e os repositórios públicos com push mais recente nos demais, buscados no build. Destaques em `FEATURED_REPOS` e descrições em pt-BR em `DESCRIPTIONS_PT`
 - `posts` — destaque e pergaminhos recentes do [Densho](https://carvalhocaio.github.io/densho/), buscados no build via `app/lib/densho.ts`
 - `connect` e `footer`
@@ -44,11 +45,13 @@ npm run lint
 
 ## Currículo
 
-O currículo fica em `public/resumee.pdf`. Edite `resume/resume.html` e gere o PDF com o Chrome headless:
+O currículo fica em `public/caio-carvalho-curriculo.pdf` (a URL vem de `RESUME_URL`, em `app/lib/site.ts`). Edite `resume/resume.html` e gere o PDF com o Chrome headless:
 
 ```fish
-google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/resumee.pdf resume/resume.html
+google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/caio-carvalho-curriculo.pdf resume/resume.html
 ```
+
+`public/resumee.pdf` é o nome antigo, mantido temporariamente para não quebrar links já compartilhados.
 
 ## Build
 

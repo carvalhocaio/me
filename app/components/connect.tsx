@@ -35,7 +35,7 @@ export function Connect() {
           className="mb-10 flex flex-wrap items-baseline justify-between gap-4"
         >
           <h2 className="font-mono text-base font-medium text-(--text) sm:text-lg">
-            <span className="tabular text-(--accent)">[ 04 ]</span> contato
+            <span className="tabular text-(--accent)">[ 05 ]</span> contato
             <span className="text-(--dim)"> — curl</span>
           </h2>
           <span className="font-mono text-xs text-(--dim)">
