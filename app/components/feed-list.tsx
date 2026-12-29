@@ -70,7 +70,7 @@ export function FeedList({
               {item.title}
             </span>
             {item.description && (
-              <p className="line-clamp-2 max-w-[62ch] text-xs leading-relaxed text-(--dim)">
+              <p className="max-w-[62ch] text-xs leading-relaxed text-(--dim)">
                 {item.description}
               </p>
             )}

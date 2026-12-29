@@ -17,6 +17,7 @@ type ProjectCardData = {
   name: string;
   url: string;
   description: string;
+  descriptionLang?: "en";
   tags: string[];
   stars: number;
 };
@@ -34,12 +35,20 @@ function buildTags(repo: GitHubRepo): string[] {
 }
 
 const GITHUB_USER = "carvalhocaio";
-const PROJECT_LIMIT = 4;
-const FEATURED_REPOS = ["trespass"] as const;
+const PROJECT_LIMIT = 5;
+const FEATURED_REPOS = [
+  "trespass",
+  "swath",
+  "karasu-eval",
+  "github-vault-mcp",
+  "kurogane",
+] as const;
 
 const DESCRIPTIONS_PT: Record<string, string> = {
   trespass:
     "Scanner de segurança open-source para repositórios: segredos, CVEs de lockfiles (OSV.dev), SAST com CWE/OWASP e regras para agentes e MCP.",
+  swath:
+    "Agente em Google ADK que compara rotações de culturas no Cerrado com dados da NASA, custos da CONAB e outras fontes públicas.",
   "karasu-eval":
     "Harness de avaliação de LLMs em Python com juízes calibrados (Kappa de Cohen) e gate determinístico de CI.",
   "github-vault-mcp":
@@ -68,11 +77,15 @@ function isShowcaseable(repo: GitHubRepo): boolean {
 }
 
 function toCard(repo: GitHubRepo): ProjectCardData {
+  const descriptionPt = DESCRIPTIONS_PT[repo.name];
+
   return {
     name: repo.name,
     url: repo.html_url,
     description:
-      DESCRIPTIONS_PT[repo.name] ?? repo.description ?? "Ainda sem descrição.",
+      descriptionPt ?? repo.description ?? "Ainda sem descrição.",
+    // As descrições no GitHub são em inglês; só as de DESCRIPTIONS_PT são pt-BR.
+    descriptionLang: !descriptionPt && repo.description ? "en" : undefined,
     tags: buildTags(repo),
     stars: repo.stargazers_count,
   };
@@ -159,7 +172,7 @@ export async function Projects() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-reveal
-                className="group block h-full"
+                className="group block h-full md:[&:first-child:nth-last-child(odd)]:col-span-2"
               >
                 <SpotlightCard className="flex h-full flex-col justify-between gap-6 border border-(--border) bg-(--surface) p-6 transition-colors duration-300 group-hover:border-(--accent-border) group-hover:bg-(--surface-interactive)">
                   <div className="flex flex-col gap-3">
@@ -176,7 +189,10 @@ export async function Projects() {
                       ./{project.name}
                     </h3>
 
-                    <p className="max-w-[58ch] text-sm leading-relaxed text-(--dim)">
+                    <p
+                      lang={project.descriptionLang}
+                      className="max-w-[58ch] text-sm leading-relaxed text-(--dim)"
+                    >
                       {project.description}
                     </p>
                   </div>
