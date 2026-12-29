@@ -4,9 +4,9 @@ import { SpotlightCard } from "./spotlight-card";
 const FOCUS = [
   {
     n: "01",
-    title: "Pipeline de Dados",
-    desc: "Ingestão, CDC e modelagem analítica em escala — Oracle LogMiner → BigQuery, Airflow, dltHub, dbt + MetricFlow e governança no OpenMetadata.",
-    tags: ["BigQuery", "dbt", "Airflow", "dltHub"],
+    title: "Plataforma de Dados",
+    desc: "Lakehouse em produção na GCP — Airflow 3, dbt + MetricFlow e BigQuery, catálogo declarativo, mascaramento com policy tags e governança no OpenMetadata e no Dataplex.",
+    tags: ["BigQuery", "dbt", "Airflow 3", "OpenMetadata"],
   },
   {
     n: "02",
@@ -17,8 +17,8 @@ const FOCUS = [
   {
     n: "03",
     title: "Arquitetura Backend",
-    desc: "APIs e plataformas onde dados e inteligência se encontram — serviços em Python (FastAPI), produtos de dados fullstack (Next.js) e integrações corporativas.",
-    tags: ["Python", "FastAPI", "Next.js", "GCP"],
+    desc: "APIs e plataformas onde dados e inteligência se encontram — serviços multiempresa no Cloud Run com Terraform, produtos de dados fullstack (Next.js) e integrações corporativas.",
+    tags: ["Python", "FastAPI", "Terraform", "Cloud Run"],
   },
 ] as const;
 
