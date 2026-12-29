@@ -103,7 +103,7 @@ h3 {
   }
 }
 
-[data-reveal] {
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -111,7 +111,7 @@ h3 {
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-reveal].in {
+.js [data-reveal].in {
   opacity: 1;
   transform: none;
 }
@@ -121,7 +121,7 @@ h3 {
     scroll-behavior: auto;
   }
 
-  [data-reveal] {
+  .js [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
