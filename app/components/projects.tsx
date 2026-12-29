@@ -122,7 +122,7 @@ export async function Projects() {
           className="mb-10 flex flex-wrap items-baseline justify-between gap-4"
         >
           <h2 className="font-mono text-base font-medium text-(--text) sm:text-lg">
-            <span className="tabular text-(--accent)">[ 02 ]</span> projetos
+            <span className="tabular text-(--accent)">[ 03 ]</span> projetos
             <span className="text-(--dim)"> — ls ./repos</span>
           </h2>
           <a

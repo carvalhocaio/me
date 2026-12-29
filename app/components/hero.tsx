@@ -1,10 +1,8 @@
-import { BASE_PATH } from "@/app/lib/base-path";
+import { RESUME_URL } from "@/app/lib/site";
 import { Container } from "./container";
 import { DecryptedText } from "./decrypted-text";
 import { KaresansuiCanvas } from "./karesansui-canvas";
 import { NewTabHint } from "./new-tab-hint";
-
-const RESUME_URL = `${BASE_PATH}/resumee.pdf`;
 
 const TELEMETRY_ROWS = [
   { label: "foco", value: "Data Platforms & Multi-Agent AI" },
