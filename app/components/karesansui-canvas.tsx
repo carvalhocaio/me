@@ -77,7 +77,7 @@ function getThemePalette(theme: string | null) {
   const isLight = theme === "light";
   return {
     baseColor: new THREE.Color(isLight ? "#52525b" : "#71717a"),
-    accentColor: new THREE.Color(isLight ? "#c2410c" : "#f97316"),
+    accentColor: new THREE.Color(isLight ? "#ad390a" : "#f97316"),
     baseOpacity: isLight ? 0.34 : 0.42,
   };
 }

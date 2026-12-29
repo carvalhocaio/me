@@ -28,7 +28,7 @@
   --text: #111114;
   --dim: #5c5c66;
   --border: rgba(17, 17, 20, 0.09);
-  --accent: #c2410c;
+  --accent: #ad390a;
   --accent-contrast: #ffffff;
   --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 38%, transparent);
@@ -134,5 +134,53 @@ section[id] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+@media print {
+  html[data-theme] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-interactive: #ffffff;
+    --text: #111114;
+    --dim: #3f3f46;
+    --border: #d4d4d8;
+    --accent: #9a3412;
+    color-scheme: light;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  header,
+  footer,
+  canvas,
+  button,
+  .noise-overlay,
+  [aria-hidden="true"].pointer-events-none {
+    display: none !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: var(--dim);
+    word-break: break-all;
   }
 }
