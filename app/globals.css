@@ -75,8 +75,10 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-a {
-  text-decoration: none;
+@layer base {
+  a {
+    text-decoration: none;
+  }
 }
 
 :focus-visible {

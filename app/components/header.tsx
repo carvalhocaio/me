@@ -49,7 +49,7 @@ export function Header() {
                   href={link.href}
                   className="group inline-flex items-baseline gap-1.5 text-xs text-(--dim) transition-colors hover:text-(--text)"
                 >
-                  <span className="tabular text-[10px] text-(--accent) opacity-75 transition-opacity group-hover:opacity-100">
+                  <span className="tabular text-[10px] text-(--accent)">
                     {link.index}
                   </span>
                   <span>{link.label}</span>

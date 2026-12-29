@@ -81,6 +81,10 @@ function getThemePalette(theme: string | null) {
   };
 }
 
+const MAX_PIXEL_RATIO = 1.5;
+const FRAME_INTERVAL_MS = 1000 / 30;
+const START_EVENTS = ["pointermove", "pointerdown", "scroll", "keydown"] as const;
+
 export function KaresansuiCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -91,7 +95,7 @@ export function KaresansuiCanvas() {
     let renderer: THREE.WebGLRenderer | null = null;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: false,
         alpha: true,
         powerPreference: "low-power",
       });
@@ -99,7 +103,7 @@ export function KaresansuiCanvas() {
       return;
     }
 
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
     renderer.setPixelRatio(pixelRatio);
     renderer.setClearColor(0x000000, 0);
 
@@ -226,6 +230,7 @@ export function KaresansuiCanvas() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let rafId = 0;
+    let hasStarted = false;
     let isVisible = true;
     let isTabActive = !document.hidden;
     let lastTime = performance.now();
@@ -233,16 +238,18 @@ export function KaresansuiCanvas() {
 
     const renderFrame = (now: number) => {
       if (!renderer) return;
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      elapsed += dt;
+      if (now - lastTime >= FRAME_INTERVAL_MS) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        elapsed += dt;
 
-      material.uniforms.uTime.value = elapsed;
-      material.uniforms.uMouse.value.lerp(targetMouse, 0.06);
-      material.uniforms.uMouseActive.value +=
-        (targetMouseActive - material.uniforms.uMouseActive.value) * 0.06;
+        material.uniforms.uTime.value = elapsed;
+        material.uniforms.uMouse.value.lerp(targetMouse, 0.06);
+        material.uniforms.uMouseActive.value +=
+          (targetMouseActive - material.uniforms.uMouseActive.value) * 0.06;
 
-      renderer.render(scene, camera);
+        renderer.render(scene, camera);
+      }
 
       if (isVisible && isTabActive) {
         rafId = requestAnimationFrame(renderFrame);
@@ -252,7 +259,7 @@ export function KaresansuiCanvas() {
     };
 
     const syncLoop = () => {
-      if (prefersReducedMotion) return;
+      if (prefersReducedMotion || !hasStarted) return;
       if (isVisible && isTabActive && rafId === 0) {
         lastTime = performance.now();
         rafId = requestAnimationFrame(renderFrame);
@@ -277,13 +284,30 @@ export function KaresansuiCanvas() {
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    if (prefersReducedMotion) {
-      renderer.render(scene, camera);
-    } else {
-      rafId = requestAnimationFrame(renderFrame);
+    renderer.render(scene, camera);
+
+    const startAnimation = () => {
+      if (hasStarted) return;
+      hasStarted = true;
+      removeStartListeners();
+      syncLoop();
+    };
+    const removeStartListeners = () => {
+      for (const event of START_EVENTS) {
+        window.removeEventListener(event, startAnimation);
+      }
+    };
+    if (!prefersReducedMotion) {
+      for (const event of START_EVENTS) {
+        window.addEventListener(event, startAnimation, {
+          once: true,
+          passive: true,
+        });
+      }
     }
 
     return () => {
+      removeStartListeners();
       if (rafId !== 0) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
