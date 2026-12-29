@@ -32,39 +32,83 @@ function buildTags(repo: GitHubRepo): string[] {
   return tags;
 }
 
-async function getLatestProjects(): Promise<ProjectCardData[]> {
-  try {
-    const headers: HeadersInit = {
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-    };
-    if (process.env.GH_TOKEN) {
-      headers.Authorization = `Bearer ${process.env.GH_TOKEN}`;
-    }
-    const res = await fetch(
-      "https://api.github.com/users/carvalhocaio/repos?type=owner&sort=pushed&direction=desc&per_page=10",
-      { headers },
-    );
-    if (!res.ok) return [];
+const GITHUB_USER = "carvalhocaio";
+const PROJECT_LIMIT = 4;
+const FEATURED_REPOS = ["trespass"] as const;
 
-    const repos = (await res.json()) as GitHubRepo[];
-    return repos
-      .filter((repo) => !repo.fork && !repo.archived && repo.name !== "me")
-      .slice(0, 4)
-      .map((repo) => ({
-        name: repo.name,
-        url: repo.html_url,
-        description: repo.description ?? "Ainda sem descrição.",
-        tags: buildTags(repo),
-        stars: repo.stargazers_count,
-      }));
+const DESCRIPTIONS_PT: Record<string, string> = {
+  trespass:
+    "Scanner de segurança open-source para repositórios: segredos, CVEs de lockfiles (OSV.dev), SAST com CWE/OWASP e regras para agentes e MCP.",
+  "karasu-eval":
+    "Harness de avaliação de LLMs em Python com juízes calibrados (Kappa de Cohen) e gate determinístico de CI.",
+  "github-vault-mcp":
+    "Servidor MCP local-first com índice SQLite FTS5/BM25 para memória arquitetural entre repositórios.",
+  kurogane:
+    "Pipeline de confiabilidade em Python combinando extração AST, Property-Based e Mutation Testing.",
+};
+
+const GITHUB_HEADERS: HeadersInit = {
+  Accept: "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  ...(process.env.GH_TOKEN && {
+    Authorization: `Bearer ${process.env.GH_TOKEN}`,
+  }),
+};
+
+async function fetchGitHub<T>(path: string): Promise<T | null> {
+  const res = await fetch(`https://api.github.com${path}`, {
+    headers: GITHUB_HEADERS,
+  });
+  return res.ok ? ((await res.json()) as T) : null;
+}
+
+function isShowcaseable(repo: GitHubRepo): boolean {
+  return !repo.fork && !repo.archived && repo.name !== "me";
+}
+
+function toCard(repo: GitHubRepo): ProjectCardData {
+  return {
+    name: repo.name,
+    url: repo.html_url,
+    description:
+      DESCRIPTIONS_PT[repo.name] ?? repo.description ?? "Ainda sem descrição.",
+    tags: buildTags(repo),
+    stars: repo.stargazers_count,
+  };
+}
+
+async function getFeaturedRepos(recent: GitHubRepo[]): Promise<GitHubRepo[]> {
+  const repos = await Promise.all(
+    FEATURED_REPOS.map(
+      (name) =>
+        recent.find((repo) => repo.name === name) ??
+        fetchGitHub<GitHubRepo>(`/repos/${GITHUB_USER}/${name}`),
+    ),
+  );
+  return repos.filter((repo): repo is GitHubRepo => repo !== null);
+}
+
+async function getProjects(): Promise<ProjectCardData[]> {
+  try {
+    const recent =
+      (await fetchGitHub<GitHubRepo[]>(
+        `/users/${GITHUB_USER}/repos?type=owner&sort=pushed&direction=desc&per_page=30`,
+      )) ?? [];
+    const featured = await getFeaturedRepos(recent);
+    const featuredNames = new Set(featured.map((repo) => repo.name));
+    const latest = recent.filter((repo) => !featuredNames.has(repo.name));
+
+    return [...featured, ...latest]
+      .filter(isShowcaseable)
+      .slice(0, PROJECT_LIMIT)
+      .map(toCard);
   } catch {
     return [];
   }
 }
 
 export async function Projects() {
-  const projects = await getLatestProjects();
+  const projects = await getProjects();
 
   return (
     <section
