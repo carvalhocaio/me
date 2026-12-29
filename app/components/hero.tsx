@@ -5,7 +5,7 @@ import { KaresansuiCanvas } from "./karesansui-canvas";
 import { NewTabHint } from "./new-tab-hint";
 
 const TELEMETRY_ROWS = [
-  { label: "foco", value: "Data Platforms & Multi-Agent AI" },
+  { label: "foco", value: "Plataformas de dados e IA multiagente" },
   { label: "stack", value: "Python · BigQuery · Vertex AI · dbt" },
   { label: "base", value: "Brasil · UTC-4" },
 ] as const;
@@ -70,7 +70,8 @@ export function Hero() {
             <p className="max-w-[58ch] text-[15px] leading-[1.65] text-(--dim) sm:text-base">
               Construo plataformas de dados em escala e sistemas multi-agentes
               em produção — do lakehouse e modelagem analítica no BigQuery a
-              agentes no Vertex AI.
+              agentes no Vertex AI. Desenvolvo software desde 2018 e já levei
+              mais de 1 TB de dados corporativos para a nuvem.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 font-mono">

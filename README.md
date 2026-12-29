@@ -18,7 +18,7 @@ Cada seção da página é um componente em `app/components/`:
 - `hero` — apresentação, com o `KaresansuiCanvas` (quadro estático na carga; anima a partir da primeira interação, a 30 fps)
 - `now` — frentes atuais em dados, agentes de IA e arquitetura backend
 - `journey` — trajetória profissional em uma linha por cargo, com link para o currículo completo
-- `projects` — o [trespass](https://github.com/carvalhocaio/trespass) fixo no primeiro card e os repositórios públicos com push mais recente nos demais, buscados no build. Destaques em `FEATURED_REPOS` e descrições em pt-BR em `DESCRIPTIONS_PT`
+- `projects` — projetos escolhidos à mão em `FEATURED_REPOS`, na ordem da lista, com dados buscados no build. Se algum não carregar, a vaga vai para o repositório público com push mais recente. Descrições em pt-BR em `DESCRIPTIONS_PT`; as demais vêm do GitHub marcadas com `lang="en"`
 - `posts` — destaque e pergaminhos recentes do [Densho](https://carvalhocaio.github.io/densho/), buscados no build via `app/lib/densho.ts`
 - `connect` e `footer`
 
