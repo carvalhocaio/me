@@ -48,8 +48,8 @@ export function CopyEmailButton() {
           aria-live="polite"
           className={
             copied
-              ? "border border-(--accent) bg-(--accent-soft) px-4 py-2 text-xs text-(--accent) transition-colors"
-              : "border border-(--border) bg-(--bg) px-4 py-2 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:text-(--accent)"
+              ? "inline-flex min-h-11 items-center border border-(--accent) bg-(--accent-soft) px-4 py-2 text-xs text-(--accent) transition-colors"
+              : "inline-flex min-h-11 items-center border border-(--border) bg-(--bg) px-4 py-2 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:text-(--accent)"
           }
         >
           {copied ? "[ copiado ✓ ]" : "[ copiar email ]"}
@@ -57,7 +57,7 @@ export function CopyEmailButton() {
 
         <a
           href={`mailto:${EMAIL}`}
-          className="border border-(--border) px-4 py-2 text-xs text-(--dim) transition-colors hover:border-(--accent-border) hover:text-(--text)"
+          className="inline-flex min-h-11 items-center border border-(--border) px-4 py-2 text-xs text-(--dim) transition-colors hover:border-(--accent-border) hover:text-(--text)"
         >
           [ abrir cliente ]
         </a>

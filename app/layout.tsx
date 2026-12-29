@@ -118,7 +118,7 @@ export default function RootLayout({
       >
         <a
           href="#main"
-          className="sr-only z-50 border border-(--accent) bg-(--bg) px-4 py-3 font-mono text-xs text-(--text) focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-50 border border-(--accent) bg-(--bg) px-4 py-3 font-mono text-xs text-(--text) focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:inline-flex focus:min-h-11 focus:items-center"
         >
           pular para o conteúdo
         </a>

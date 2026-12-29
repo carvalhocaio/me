@@ -15,14 +15,14 @@ export function Footer() {
               href={DENSHO_BASE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-(--accent)"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-(--accent)"
             >
               densho 伝書
             </a>
           </div>
           <a
             href="#top"
-            className="transition-colors hover:text-(--accent)"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-(--accent)"
           >
             voltar ao topo ↑
           </a>

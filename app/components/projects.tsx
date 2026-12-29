@@ -128,7 +128,7 @@ export async function Projects() {
             href="https://github.com/carvalhocaio?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
+            className="inline-flex min-h-11 items-center font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
           >
             git remote -v →
           </a>

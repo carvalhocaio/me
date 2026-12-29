@@ -78,13 +78,13 @@ export function Hero() {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-(--accent) bg-(--accent) px-5 py-2.5 text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
+                className="inline-flex min-h-11 items-center border border-(--accent) bg-(--accent) px-5 py-2.5 text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
               >
                 [ ver currículo ]
               </a>
               <a
                 href="mailto:caiocarvalho.py@gmail.com"
-                className="border border-(--border) bg-(--surface) px-5 py-2.5 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:bg-(--surface-interactive) hover:text-(--accent)"
+                className="inline-flex min-h-11 items-center border border-(--border) bg-(--surface) px-5 py-2.5 text-xs text-(--text) transition-colors hover:border-(--accent-border) hover:bg-(--surface-interactive) hover:text-(--accent)"
               >
                 [ email ]
               </a>

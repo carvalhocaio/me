@@ -28,7 +28,7 @@ export async function Posts() {
             href={DENSHO_BASE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
+            className="inline-flex min-h-11 items-center font-mono text-xs text-(--dim) transition-colors hover:text-(--accent)"
           >
             explorar pergaminhos →
           </a>
@@ -73,7 +73,7 @@ export async function Posts() {
               href={DENSHO_BASE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit shrink-0 items-center gap-2 border border-(--accent) bg-(--accent) px-4 py-2 font-mono text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border border-(--accent) bg-(--accent) px-4 py-2 font-mono text-xs font-medium text-(--accent-contrast) transition-opacity hover:opacity-90"
             >
               [ abrir densho → ]
             </a>
