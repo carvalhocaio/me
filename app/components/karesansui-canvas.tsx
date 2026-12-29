@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { THEME_EVENT } from "@/app/lib/theme";
 
 const VERTEX_SHADER = `
   uniform float uTime;
@@ -196,7 +197,7 @@ export function KaresansuiCanvas() {
         renderer.render(scene, camera);
       }
     };
-    window.addEventListener("cc2-theme-change", handleThemeChange);
+    window.addEventListener(THEME_EVENT, handleThemeChange);
 
     const targetMouse = new THREE.Vector2(1.0, 0.0);
     let targetMouseActive = 0.0;
@@ -311,7 +312,7 @@ export function KaresansuiCanvas() {
       if (rafId !== 0) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      window.removeEventListener("cc2-theme-change", handleThemeChange);
+      window.removeEventListener(THEME_EVENT, handleThemeChange);
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("mouseleave", handlePointerLeave);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
