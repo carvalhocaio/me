@@ -35,10 +35,9 @@ function buildTags(repo: GitHubRepo): string[] {
 }
 
 const GITHUB_USER = "carvalhocaio";
-const PROJECT_LIMIT = 5;
+const PROJECT_LIMIT = 4;
 const FEATURED_REPOS = [
   "trespass",
-  "swath",
   "karasu-eval",
   "github-vault-mcp",
   "kurogane",
@@ -47,8 +46,6 @@ const FEATURED_REPOS = [
 const DESCRIPTIONS_PT: Record<string, string> = {
   trespass:
     "Scanner de segurança open-source para repositórios: segredos, CVEs de lockfiles (OSV.dev), SAST com CWE/OWASP e regras para agentes e MCP.",
-  swath:
-    "Agente em Google ADK que compara rotações de culturas no Cerrado com dados da NASA, custos da CONAB e outras fontes públicas.",
   "karasu-eval":
     "Harness de avaliação de LLMs em Python com juízes calibrados (Kappa de Cohen) e gate determinístico de CI.",
   "github-vault-mcp":
